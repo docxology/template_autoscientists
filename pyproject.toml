@@ -2,29 +2,38 @@
 # Inherits workspace settings from root pyproject.toml
 
 [build-system]
-requires = ["setuptools>=77.0"]
+requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "template_autoscientists"
-version = "1.0.2"
-license = "MIT"
+version = "2.0.0"
+license = {text = "MIT"}
 description = "Deterministic reference implementation of the AutoScientists self-organizing agent coordination model"
 authors = [
     {name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
 dependencies = [
-    "numpy>=2.0",
-    "matplotlib>=3.10",
-    "pillow>=12.3.0",
+    "requests>=2.32.0",
+    "research-project-template==5.2.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    # 13.0.0 is the first Pillow release with no open advisory: 12.3.0 carries 130 critical and 598 high alerts in this repository. Do not lower this floor.
+    "pillow>=13.0.0",
     "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0",
-    "pytest-cov>=6.0",
+    "pytest-timeout>=2.4.0",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
 ]
 
 [tool.pytest.ini_options]
@@ -33,9 +42,18 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
 # `--strict-markers` prevents typos; the live-agent path is opt-in only.
-addopts = "-v --tb=short --strict-markers"
+addopts = "-v --tb=short --strict-markers -m 'not requires_ollama'"
 markers = [
-    "requires_ollama: mark test as requiring a running Ollama server with the Hermes model pulled",
+    "requires_ollama: actual selected installed local model acceptance; missing capability fails",
+    "requires_docker: requires an explicitly prepared Docker daemon; excluded by default",
+    "network: requires explicitly enabled live network access; provider eligibility and credentials must be verified before execution",
+    "slow: mark test as slow running",
+    "bench: performance benchmark tests",
+    "benchmark: opt-in benchmark tests, including pytest-benchmark settings",
+    "performance: opt-in performance suite alias; excluded by default",
+    "long_running: heavy end-to-end test families; excluded by quick and release profiles",
+    "private_project: tests for private sidecar project tooling",
+    "external_fixture: tests requiring downloaded external fixture trees",
 ]
 
 [tool.coverage.run]
@@ -49,9 +67,8 @@ omit = [
 ]
 
 [tool.coverage.report]
-# ≥90% on src/ is the enforced gate. The live Hermes path (HermesProposer.propose
-# and its lazy client wiring) is exercised only under `requires_ollama` and is
-# excluded from the gate via `pragma: no cover` on the network boundary.
+# ≥90% on src/ includes the live adapter's strict domain and real HTTP controls.
+# Actual installed-model acceptance remains explicitly opt-in.
 fail_under = 90
 show_missing = true
 precision = 2
@@ -65,3 +82,12 @@ exclude_lines = [
 
 [tool.uv]
 # Inherits workspace settings from root pyproject.toml
+
+# Compatibility contract for this independent exemplar release.
+[tool.template]
+platform_version = "5.2.0"
+tested_python_versions = ["3.14", "3.15"]
+required_unpaid_capabilities = ["local-coordination"]
+
+[tool.uv.sources]
+research-project-template = { path = "../../..", editable = true }

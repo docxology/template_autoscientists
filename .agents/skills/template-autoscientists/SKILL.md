@@ -22,9 +22,14 @@ Project-scoped skill for the in-repo exemplar at
 
 ## Quick Reference
 
-Follow the [standalone quick start](../../../docs/quickstart.md) for the
-deterministic comparison, ablation, and coverage gate. Use the
-[pinned manuscript build](../../../docs/manuscript-build.md) for PDF and HTML.
+```bash
+# From the repository root
+uv run pytest projects/templates/template_autoscientists/tests --cov=projects/templates/template_autoscientists/src --cov-fail-under=90
+uv run python scripts/pipeline/stage_02_analysis.py --project templates/template_autoscientists
+uv run python scripts/pipeline/stage_03_render.py --project templates/template_autoscientists
+uv run python scripts/pipeline/stage_04_validate.py --project templates/template_autoscientists
+uv run python scripts/pipeline/stage_05_copy.py --project templates/template_autoscientists
+```
 
 ## Pitfalls
 
@@ -41,5 +46,5 @@ deterministic comparison, ablation, and coverage gate. Use the
 
 - Project contract: [`AGENTS.md`](../../../AGENTS.md)
 - README: [`README.md`](../../../README.md)
-- TODO: [`docs/backlog.md`](../../../docs/backlog.md)
-- Exemplar roster: `projects/AGENTS.md` in the template monorepo (monorepo-only path, absent here)
+- TODO: [`TODO.md`](../../../TODO.md)
+- Exemplar roster: [`projects/AGENTS.md`](../../../../../AGENTS.md)
