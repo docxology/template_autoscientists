@@ -1,5 +1,7 @@
 # AutoScientists coordination testbed
 
+**Publication:** AutoScientists coordination testbed — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.20533669](https://doi.org/10.5281/zenodo.20533669) · [Cite this work](CITATION.cff)
+
 A deterministic reference implementation of five coordination mechanisms
 from [AutoScientists](https://arxiv.org/abs/2605.28655). A bounded numerical
 simulation compares coordinated teams with a single-thread baseline and
