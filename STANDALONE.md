@@ -6,14 +6,87 @@
 ## Publication identity
 
 - Standalone repository: [docxology/template_autoscientists](https://github.com/docxology/template_autoscientists)
-- Config version: `1.0.2`
+- Intended / published version: `2.0.0 pending; last published 1.0.2`
 - Stable concept DOI: [10.5281/zenodo.20533669](https://doi.org/10.5281/zenodo.20533669)
 - Latest deposited version DOI: [10.5281/zenodo.20931927](https://zenodo.org/records/20931927)
 - Additional declared locations: [github_pages](https://docxology.github.io/template_autoscientists/), [huggingface_hub](https://huggingface.co/datasets/ActiveInference/template_autoscientists), [ipfs_pinata](https://gateway.pinata.cloud/ipfs/QmX6F3ExeC87DxxH95YgJuHcJmjhXuf1x54BKF6V5bn5z4), [netlify](https://6a44401a17ba160047501e98--tranquil-kleicha-0c9203.netlify.app), [osf](https://osf.io/6xcf5/), [pypi](https://test.pypi.org/project/template-autoscientists/1.0.2/), [software_heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/docxology/template_autoscientists)
-- Metadata source: [`docs/manuscript/config.yaml`](docs/manuscript/config.yaml); citation sidecars live at the project root.
+- Metadata source: [`manuscript/config.yaml`](manuscript/config.yaml); citation sidecars live at the project root.
 
 Additional locations are config-declared publication evidence; the central index records whether external GitHub and Zenodo checks were refreshed.
 
 <!-- END:PUBLICATION_INDEX -->
 
-See the [standalone setup and fork guide](docs/quickstart.md).
+## Purpose
+
+`template_autoscientists` isolates coordination primitives from the
+AutoScientists paper in a deterministic, ablatable testbed with matched budgets.
+
+## Copy This When
+
+Use it when you need to measure coordination mechanisms, null effects, noise-band
+confirmation, and dead-end registry behavior without claiming a full live agent
+system.
+
+## Clean Copy Command
+
+From the template repository root:
+
+```bash
+uv run python scripts/audit/copy_exemplar.py \
+  --source templates/template_autoscientists \
+  --dest projects/working/my_autoscientists \
+  --new-name my_autoscientists
+```
+
+Fallback when the helper is unavailable:
+
+```bash
+rsync -a \
+  --exclude '.venv/' --exclude '.pytest_cache/' --exclude '.ruff_cache/' \
+  --exclude 'htmlcov/' --exclude 'output/' --exclude 'rendered/' --exclude '*.egg-info/' \
+  projects/templates/template_autoscientists/ projects/working/my_autoscientists/
+```
+
+## Required Post-Fork Edits
+
+- Update `manuscript/config.yaml`, `domain_profile.yaml`, `experiment_plan.yaml`,
+  `CITATION.cff`, `.zenodo.json`, and `codemeta.json`.
+- Replace `SyntheticObjective`, proposer policy, and ablation set when studying a
+  new coordination problem.
+- Regenerate `output/data/*.json` and `output/figures/*.png` before citing fork
+  metrics.
+
+## Validation Commands
+
+Prepare the actual SDK and own environment with the
+[parent README's standalone recipe](README.md), including its reviewed
+installation projection. From the prepared copied project root:
+
+```bash
+.venv/bin/python -I -m pytest tests/ -m "not requires_ollama" --cov=src --cov-fail-under=90
+.venv/bin/python scripts/run_search_comparison.py
+.venv/bin/python scripts/run_ablation.py
+```
+
+For the public exemplar from the template repository root:
+
+```bash
+uv run pytest projects/templates/template_autoscientists/tests/ \
+  -m "not requires_ollama" \
+  --cov=projects/templates/template_autoscientists/src --cov-fail-under=90
+```
+
+## Platform dependency
+
+The deterministic research core is project-local. The exemplar declares the
+`research-project-template` runtime dependency pinned in `pyproject.toml` for the shared bounded live
+coordination and custody support. The checkout-only uv resolver points to the
+platform root. Standalone acceptance builds the current platform and exemplar
+wheels, installs them into a selected fresh environment, and executes outside
+both source trees; it preserves their lock and source identities separately.
+
+## What Not To Claim
+
+Do not claim coordinated teams outperform the baseline on this fixture. The
+exemplar is designed to report null final-answer effects while measuring search
+hygiene and noise robustness.

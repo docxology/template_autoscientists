@@ -13,6 +13,10 @@
 
 ## Workflow
 
-Run the [standalone commands](quickstart.md) to regenerate experiment
-outputs and test changes. Use the [pinned render guide](manuscript-build.md)
-to validate the updated manuscript from a disposable checkout.
+Commands below are fully qualified relative to the repo root (the monorepo
+root above `projects/`), matching README.md and TODO.md.
+
+1. Edit coordination logic in `src/`.
+2. Regenerate ablation results: `uv run python projects/templates/template_autoscientists/scripts/run_ablation.py`.
+3. Verify: `uv run pytest projects/templates/template_autoscientists/tests/ --cov=projects/templates/template_autoscientists/src --cov-fail-under=90`.
+4. Regenerate outputs (run from the repo root — `scripts/pipeline/` is a repo-root path, not a project-local one): `uv run python scripts/pipeline/stage_02_analysis.py --project templates/template_autoscientists`.
