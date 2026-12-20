@@ -1,0 +1,8 @@
+# These fields come from the pinned Template SDK source manifest.
+# https://github.com/docxology/template/blob/5f6566160ed5787b91a20fab984d31ce1366a8ee/pyproject.toml
+# Source manifest SHA-256 0503be31b319f7cd66f11edf6a2b97100351f182b5ec5cf8e979320c7c44950e
+
+[project]
+name = "research-project-template"
+version = "5.2.0"
+requires-python = ">=3.14"
