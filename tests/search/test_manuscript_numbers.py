@@ -17,6 +17,8 @@ from pathlib import Path
 
 import yaml
 
+from infrastructure.core.project_paths import resolve_source_manuscript_dir
+
 from template_autoscientists.agents.agents import DeterministicProposer
 from template_autoscientists.search.ablation import AblationRow, build_ablation_payload, run_ablations
 from template_autoscientists.search.comparison import (
@@ -28,7 +30,7 @@ from template_autoscientists.search.comparison import (
 from template_autoscientists.analysis.objective import SyntheticObjective
 from template_autoscientists.search.search import SearchConfig, run_search
 
-_CONFIG_YAML = Path(__file__).resolve().parents[2] / "manuscript" / "config.yaml"
+_CONFIG_YAML = resolve_source_manuscript_dir(Path(__file__).resolve().parents[2]) / "config.yaml"
 
 # Mirror of the script constants (scripts/run_*.py).
 BUDGET = 60
