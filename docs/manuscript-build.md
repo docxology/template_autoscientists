@@ -25,10 +25,12 @@ cd "$renderer"
 uv sync --locked --no-dev
 
 cd "$project_copy"
-uv sync --locked --python 3.13 --extra dev
-uv run --no-sync --python 3.13 pytest -q -m 'not requires_ollama' --cov=src --cov-fail-under=90
-uv run --no-sync --python 3.13 python scripts/run_search_comparison.py
-uv run --no-sync --python 3.13 python scripts/run_ablation.py
+: "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the reviewed Template SDK 5.2.0 wheel}"
+uv venv --python 3.14 .venv
+uv pip install --no-sources --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
+.venv/bin/python -m pytest -q -m 'not requires_ollama' --cov=src --cov-branch --cov-fail-under=90
+.venv/bin/python scripts/run_search_comparison.py --mode core
+.venv/bin/python scripts/run_ablation.py
 
 cd "$renderer"
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/template_autoscientists
