@@ -8,7 +8,6 @@ the manuscript):
 
 - [`agent_instructions.md`](agent_instructions.md) — operational constraints and workflow for agents working in this project.
 - [`architecture.md`](architecture.md) — coordination loop and module design.
-- [Local interfaces](api/README.md) for offline transcript validation and generated evidence.
 - [`quickstart.md`](quickstart.md) — copy-paste commands to run the search, ablation, and tests.
 - [`testing_philosophy.md`](testing_philosophy.md) — no-mocks policy and coverage approach.
 - [`troubleshooting.md`](troubleshooting.md) — common symptoms and fixes.
