@@ -90,4 +90,7 @@ tested_python_versions = ["3.14", "3.15"]
 required_unpaid_capabilities = ["local-coordination"]
 
 [tool.uv.sources]
-research-project-template = { path = "../../..", editable = true }
+# Standalone resolution: the SDK is distributed as a reviewed release wheel.
+# The monorepo-only editable binding (`path = "../../.."`) does not resolve in
+# a standalone checkout or on CI runners.
+research-project-template = { url = "https://github.com/docxology/template/releases/download/v5.3.0/research_project_template-5.3.0-py3-none-any.whl" }

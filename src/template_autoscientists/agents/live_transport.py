@@ -29,7 +29,7 @@ from .live_domain import (
     public_prompt,
 )
 
-SOURCE_PATH = "projects/templates/template_autoscientists/src/template_autoscientists/agents/live_transport.py"
+SOURCE_PATH = "src/template_autoscientists/agents/live_transport.py"
 
 
 def write_json(path: Path, payload: Any) -> None:

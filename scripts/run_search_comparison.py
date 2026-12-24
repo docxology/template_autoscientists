@@ -34,7 +34,8 @@ if _active_audit is None:
     atexit.register(_BYTECODE_CACHE.cleanup)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-REPO_ROOT = PROJECT_ROOT.parents[2]
+_MONOREPO_ROOT = PROJECT_ROOT.parents[2]
+REPO_ROOT = _MONOREPO_ROOT if (_MONOREPO_ROOT / "scripts").is_dir() else PROJECT_ROOT
 _provider_roots = tuple(Path(sysconfig.get_path(kind)).resolve(strict=True) for kind in ("purelib", "platlib"))
 
 

@@ -5,11 +5,11 @@ The default `--mode core` comparison uses the unchanged deterministic proposer.
 loopback HTTP endpoint. It never acquires a model, invokes a paid API, modifies
 source, or substitutes the deterministic proposer after a provider failure.
 
-From the public platform checkout, with the selected model already installed and
+From this repository root, with the selected model already installed and
 a loopback-only Ollama service running:
 
 ```bash
-uv run python projects/templates/template_autoscientists/scripts/run_search_comparison.py \
+uv run python scripts/run_search_comparison.py \
   --mode live --model llama3.2:1b --endpoint http://127.0.0.1:11434 \
   --output-dir output/.pipeline/local_coordination/selected-run
 ```
@@ -71,7 +71,7 @@ behavior and is not installed-model acceptance. For actual model acceptance:
 ```bash
 TEMPLATE_AUTOSCIENTISTS_MODEL=llama3.2:1b \
 TEMPLATE_AUTOSCIENTISTS_ENDPOINT=http://127.0.0.1:11434 \
-uv run pytest projects/templates/template_autoscientists/tests/search/test_live_comparison.py \
+uv run --extra dev pytest tests/search/test_live_comparison.py \
   -m requires_ollama --no-cov
 ```
 

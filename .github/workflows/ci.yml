@@ -17,4 +17,4 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Test
-        run: uv run --no-progress --locked --python 3.13 --extra dev pytest -q -m "not requires_ollama" --cov=src --cov-fail-under=90
+        run: uv run --no-progress --locked --python 3.14 --extra dev pytest -q -m "not requires_ollama" --cov=src --cov-branch --cov-fail-under=90

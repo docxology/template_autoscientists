@@ -120,8 +120,8 @@
     {
       "contract_match": true,
       "path": "output/web/_combined_manuscript.md",
-      "sha256": "1c519d0d6b2f0d1c8a39f4492cfa0aede82f13b8f9c1cc785a8ac22a2acac1f2",
-      "size_bytes": 30185,
+      "sha256": "c134ece5cdd54d9c383e77bd196f52559142c9cd70e0bbfb38032ff12f24b8d0",
+      "size_bytes": 30174,
       "stage_name": "standalone-output-scan",
       "stage_num": 0,
       "timestamp": ""

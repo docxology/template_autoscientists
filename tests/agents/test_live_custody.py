@@ -132,7 +132,7 @@ def test_audited_worker_rechecks_owned_source_after_earlier_success(tmp_path, ex
         env=None,
         policy=SubprocessPolicy(
             policy_id="autoscientists-custody-boundary-control",
-            source_path="projects/templates/template_autoscientists/tests/agents/test_live_custody.py",
+            source_path="tests/agents/test_live_custody.py",
             timeout_seconds=90,
             credential_free=True,
             capture_output=True,

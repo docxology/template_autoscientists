@@ -312,7 +312,7 @@ def test_actual_worker_one_second_http_budget_blocks_after_request_entry(tmp_pat
             env=None,
             policy=SubprocessPolicy(
                 policy_id="autoscientists-entered-worker-request-control",
-                source_path="projects/templates/template_autoscientists/tests/search/test_live_comparison.py",
+                source_path="tests/search/test_live_comparison.py",
                 timeout_seconds=90,
                 credential_free=True,
                 capture_output=True,
@@ -489,7 +489,7 @@ print(implementation_custody.bytecode_audit_bootstrap(roots,prefix),end='')
             str(prefix),
             "omit" if fault == "missing-project-root" else "include",
             str(platform_root),
-            str(PROJECT.parents[2]),
+            str(PROJECT),
         ],
         cwd=tmp_path,
         text=True,
@@ -705,7 +705,7 @@ def test_transitive_platform_and_worker_environment_are_required() -> None:
         # platform floor moves, and this assertion then fails the acceptance
         # gate for a reason unrelated to the cell's content. The root release
         # artifact check reads the same field the same way.
-        declared_python = tomllib.loads((PROJECT.parents[2] / "pyproject.toml").read_text(encoding="utf-8"))["project"][
+        declared_python = tomllib.loads((PROJECT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
             "requires-python"
         ]
         assert metadata.get_all("Requires-Python") == [declared_python]
