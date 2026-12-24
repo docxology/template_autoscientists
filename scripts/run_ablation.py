@@ -15,7 +15,8 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-REPO_ROOT = PROJECT_ROOT.parents[2]
+_MONOREPO_ROOT = PROJECT_ROOT.parents[2]
+REPO_ROOT = _MONOREPO_ROOT if (_MONOREPO_ROOT / "scripts").is_dir() else PROJECT_ROOT
 for path in (PROJECT_ROOT, PROJECT_ROOT / "src", REPO_ROOT):
     text = str(path)
     if text not in sys.path:

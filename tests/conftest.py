@@ -45,6 +45,7 @@ def _select_platform_sdk() -> None:
 _select_platform_sdk()
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MANUSCRIPT_DIR = PROJECT_ROOT / "docs" / "manuscript"
 
 for path in (PROJECT_ROOT, PROJECT_ROOT / "src", PROJECT_ROOT / "scripts"):
     text = str(path)

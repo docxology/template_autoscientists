@@ -17,6 +17,8 @@ from infrastructure.validation.content.figure_validator import validate_figure_r
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from tests.conftest import MANUSCRIPT_DIR
+
 from template_autoscientists.agents.agents import DeterministicProposer  # noqa: E402
 from template_autoscientists.figures.figures import (  # noqa: E402
     AblationRow,
@@ -182,7 +184,7 @@ def test_figure_registry_validates_manuscript_references(tmp_path: Path) -> None
 
     ok, issues = validate_figure_registry(
         registry,
-        Path(__file__).resolve().parents[2] / "manuscript",
+        MANUSCRIPT_DIR,
         require_accessibility=True,
     )
 

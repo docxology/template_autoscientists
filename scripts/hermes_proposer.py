@@ -9,17 +9,24 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-REPO_ROOT = PROJECT_ROOT.parents[2]
-for path in (PROJECT_ROOT, PROJECT_ROOT / "src", REPO_ROOT):
+for path in (PROJECT_ROOT, PROJECT_ROOT / "src"):
     text = str(path)
     if text not in sys.path:
         sys.path.insert(0, text)
 
-from src.agents import _extract_json  # noqa: E402
-from src.state import Proposal, SharedState  # noqa: E402
+from template_autoscientists.analysis.state import Proposal, SharedState  # noqa: E402
 
 if TYPE_CHECKING:
     from infrastructure.llm.core.client import LLMClient
+
+
+def _extract_json(raw: str) -> str:
+    """Pull the first JSON object out of a model reply."""
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start == -1 or end == -1 or end < start:
+        raise ValueError("no JSON object found in model reply")
+    return raw[start : end + 1]
 
 
 class HermesProposer:

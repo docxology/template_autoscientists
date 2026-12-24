@@ -2,13 +2,13 @@
 
 ```bash
 # Run the full coordinated search vs single-thread baseline (deterministic)
-uv run python projects/templates/template_autoscientists/scripts/run_search_comparison.py
+uv run python scripts/run_search_comparison.py --mode core
 
 # Run ablation study (all mechanisms toggled one by one)
-uv run python projects/templates/template_autoscientists/scripts/run_ablation.py
+uv run python scripts/run_ablation.py
 
 # Run tests
-uv run pytest projects/templates/template_autoscientists/tests/ --cov=projects/templates/template_autoscientists/src --cov-fail-under=90
+uv run --extra dev pytest tests/ -m "not requires_ollama" --cov=src --cov-branch --cov-fail-under=90
 ```
 
 Outputs land in `output/figures/` (ablation metric/efficiency plots) and

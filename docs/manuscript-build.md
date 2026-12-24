@@ -25,7 +25,7 @@ cd "$renderer"
 uv sync --locked --no-dev
 
 cd "$project_copy"
-: "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the reviewed Template SDK 5.2.0 wheel}"
+: "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the reviewed Template SDK 5.3.0 wheel}"
 uv venv --python 3.14 .venv
 uv pip install --no-sources --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
 .venv/bin/python -m pytest -q -m 'not requires_ollama' --cov=src --cov-branch --cov-fail-under=90
@@ -54,7 +54,7 @@ clean AutoScientists checkout, stage the manuscript and its tracked evidence
 for a local render.
 
 The tracked release registry predates the descriptions in
-[`FIGURE_SPECS`](../src/figures.py). The staging block reads those declarations
+[`FIGURE_SPECS`](../src/template_autoscientists/figures/figures.py). The staging block reads those declarations
 as text and fills in the registry for this render after checking that the
 source records match the archived figure metadata.
 
@@ -84,7 +84,7 @@ from pathlib import Path
 
 source_root, revision, project_copy = sys.argv[1:]
 source = subprocess.check_output(
-    ["git", "-C", source_root, "show", f"{revision}:src/figures.py"], encoding="utf-8"
+    ["git", "-C", source_root, "show", f"{revision}:src/template_autoscientists/figures/figures.py"], encoding="utf-8"
 )
 specs = next(
     node.value for node in ast.parse(source).body

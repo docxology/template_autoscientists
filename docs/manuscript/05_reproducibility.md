@@ -8,8 +8,8 @@ The objective is a pure function of `(params, seed)`, and the coordination loop 
 
 ```bash
 # Regenerate the matched-budget comparison and the ablation
-uv run python projects/templates/template_autoscientists/scripts/run_search_comparison.py
-uv run python projects/templates/template_autoscientists/scripts/run_ablation.py
+uv run python scripts/run_search_comparison.py --mode core
+uv run python scripts/run_ablation.py
 ```
 
 ## Tests and coverage
@@ -17,9 +17,9 @@ uv run python projects/templates/template_autoscientists/scripts/run_ablation.py
 The project carries its own test suite under `tests/`, run as a standalone per-project gate. There are no mocks anywhere: the `DeterministicProposer`, the synthetic objective, and the registries are all real objects exercised with real numerical inputs.
 
 ```bash
-# Project test suite with the per-project coverage gate
-uv run pytest projects/templates/template_autoscientists/tests/ \
-    --cov=projects/templates/template_autoscientists/src --cov-fail-under=90
+# Project test suite with the project coverage gate
+uv run --extra dev pytest tests/ \
+    -m "not requires_ollama" --cov=src --cov-branch --cov-fail-under=90
 ```
 
 Source coverage includes domain checks and real controlled HTTP transport. The opt-in installed-model run is separate evidence and fails when its selected capability is missing.
@@ -34,7 +34,7 @@ Actual token consumption is recorded separately. The JSON proposal may alter
 one assigned axis by a finite nonzero step in `[-1,1]`; code and paths are forbidden.
 
 ```bash
-uv run python projects/templates/template_autoscientists/scripts/run_search_comparison.py \
+uv run python scripts/run_search_comparison.py \
   --mode live --model llama3.2:1b --endpoint http://127.0.0.1:11434 \
   --output-dir output/.pipeline/local_coordination/selected-run
 ```

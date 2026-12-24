@@ -11,5 +11,7 @@ src/*.egg-info/
 htmlcov/
 coverage_project.json
 .DS_Store
+# Live coordination receipts (prompts, responses, custody manifests)
+output/.pipeline/
 .mypy_cache/
 .ruff_cache/
