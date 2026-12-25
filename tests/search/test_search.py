@@ -252,3 +252,23 @@ def test_search_config_frozen_prevents_mutation() -> None:
     config = SearchConfig()
     with pytest.raises((AttributeError, TypeError)):
         config.budget = 99  # type: ignore[misc]
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("num_teams", 0),
+        ("num_teams", -1),
+        ("confirm_seeds", ()),
+        ("dead_end_threshold", 0),
+        ("stagnation_window", 0),
+        ("sigma", -1.0),
+        ("sigma", float("nan")),
+        ("budget", -1),
+        ("target_tolerance", -1.0),
+        ("target_tolerance", float("nan")),
+    ],
+)
+def test_search_config_rejects_invalid_fields(field: str, value: object) -> None:
+    with pytest.raises(ValueError, match=field):
+        SearchConfig(**{field: value})

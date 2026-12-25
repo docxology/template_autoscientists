@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -14,6 +13,7 @@ for path in (PROJECT_ROOT, PROJECT_ROOT / "src"):
     if text not in sys.path:
         sys.path.insert(0, text)
 
+from template_autoscientists.agents.live_domain import parse_proposal  # noqa: E402
 from template_autoscientists.analysis.state import Proposal, SharedState  # noqa: E402
 
 if TYPE_CHECKING:
@@ -83,16 +83,16 @@ class HermesProposer:
             model=self.model,
             options=GenerationOptions(temperature=0.0, seed=0),
         )
-        return self._parse(raw, axes, proposer_id)
+        return self._parse(raw, axes, proposer_id, avoid)
 
-    def _parse(self, raw: str, axes: Sequence[int], proposer_id: str) -> Proposal:
-        payload = json.loads(_extract_json(raw))
-        axis = int(payload["axis"])
-        if axis not in axes:
-            raise ValueError(f"model proposed axis {axis} outside assigned {list(axes)}")
-        step = float(payload["step"])
-        rationale = str(payload.get("rationale", "")).strip() or "hermes proposal"
-        return Proposal(axis=axis, step=step, rationale=rationale, proposer=proposer_id)
+    def _parse(
+        self,
+        raw: str,
+        axes: Sequence[int],
+        proposer_id: str,
+        avoid: frozenset[tuple[int, str]] = frozenset(),
+    ) -> Proposal:
+        return parse_proposal(_extract_json(raw), axes, proposer_id, avoid)
 
 
 __all__ = ["HermesProposer"]

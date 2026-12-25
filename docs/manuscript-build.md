@@ -33,8 +33,8 @@ uv pip install --no-sources --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[d
 .venv/bin/python scripts/run_ablation.py
 
 cd "$renderer"
-uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/template_autoscientists
-uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/template_autoscientists
+uv run --no-sync python -m scripts.pipeline.stage_03_render --project working/template_autoscientists
+uv run --no-sync python -m scripts.pipeline.stage_04_validate --project working/template_autoscientists
 ```
 
 In the disposable project copy, inspect
@@ -108,9 +108,9 @@ PY
 
 git -C "$project_copy" init -q
 git -C "$project_copy" add --force -- docs/manuscript data/claim_ledger.yaml output/data output/figures
-uv run --offline --no-sync python scripts/pipeline/stage_03_render.py \
+uv run --offline --no-sync python -m scripts.pipeline.stage_03_render \
   --project "$project" --skip-manuscript-hydration
-uv run --offline --no-sync python scripts/pipeline/stage_04_validate.py --project "$project"
+uv run --offline --no-sync python -m scripts.pipeline.stage_04_validate --project "$project"
 ```
 
 In `$project_copy/output/`, open `web/index.html` for the combined reader,
