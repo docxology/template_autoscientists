@@ -9,8 +9,8 @@ tags: [exemplar, coordination, agents, ablation]
 
 # template-autoscientists
 
-Project-scoped skill for the in-repo exemplar at
-`projects/templates/template_autoscientists/`. Load this when working inside the project.
+Project-scoped skill for the standalone `template_autoscientists` exemplar. Load
+this when working inside the project.
 
 ## When to Use
 
@@ -23,28 +23,24 @@ Project-scoped skill for the in-repo exemplar at
 ## Quick Reference
 
 ```bash
-# From the repository root
-uv run pytest projects/templates/template_autoscientists/tests --cov=projects/templates/template_autoscientists/src --cov-fail-under=90
-uv run python scripts/pipeline/stage_02_analysis.py --project templates/template_autoscientists
-uv run python scripts/pipeline/stage_03_render.py --project templates/template_autoscientists
-uv run python scripts/pipeline/stage_04_validate.py --project templates/template_autoscientists
-uv run python scripts/pipeline/stage_05_copy.py --project templates/template_autoscientists
+# From the project root
+uv run --extra dev pytest tests/ --cov=src --cov-branch --cov-fail-under=90
+uv run python scripts/run_search_comparison.py --mode core
+uv run python scripts/run_ablation.py
 ```
 
 ## Pitfalls
 
-- **Keep scripts thin.** Business logic belongs in `src/` or shared
-  `infrastructure/`, not in `scripts/`.
+- **Keep scripts thin.** Business logic belongs in `src/`, not in `scripts/`.
 - **No mocks.** All tests must use real data, real files, and real
   computation.
 - **Outputs are disposable.** Never hand-edit `output/` — regenerate from
   source and config.
-- **Run from the repo root.** Commands assume the template monorepo root
-  as working directory unless the child `AGENTS.md` states otherwise.
+- **Run from the project root.** Commands assume this repository's root as the
+  working directory.
 
 ## Cross-refs
 
 - Project contract: [`AGENTS.md`](../../../AGENTS.md)
 - README: [`README.md`](../../../README.md)
 - TODO: [`TODO.md`](../../../TODO.md)
-- Exemplar roster: [`projects/AGENTS.md`](../../../../../AGENTS.md)

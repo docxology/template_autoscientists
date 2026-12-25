@@ -40,6 +40,22 @@ class SearchConfig:
     sigma: float = 2.0
     target_tolerance: float = 1e-9
 
+    def __post_init__(self) -> None:
+        if self.num_teams < 1:
+            raise ValueError("num_teams must be >= 1")
+        if not self.confirm_seeds:
+            raise ValueError("confirm_seeds must be non-empty")
+        if self.dead_end_threshold < 1:
+            raise ValueError("dead_end_threshold must be >= 1")
+        if self.stagnation_window < 1:
+            raise ValueError("stagnation_window must be >= 1")
+        if not (self.sigma >= 0.0):
+            raise ValueError("sigma must be >= 0")
+        if self.budget < 0:
+            raise ValueError("budget must be >= 0")
+        if not (self.target_tolerance >= 0.0):
+            raise ValueError("target_tolerance must be >= 0")
+
     @classmethod
     def single_thread_baseline(cls, budget: int = 60) -> SearchConfig:
         """Config matching a single-agent baseline: one team, no coordination."""

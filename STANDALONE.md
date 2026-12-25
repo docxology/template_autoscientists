@@ -29,22 +29,13 @@ system.
 
 ## Clean Copy Command
 
-From the template repository root:
-
-```bash
-uv run python scripts/audit/copy_exemplar.py \
-  --source templates/template_autoscientists \
-  --dest projects/working/my_autoscientists \
-  --new-name my_autoscientists
-```
-
-Fallback when the helper is unavailable:
+From a clean checkout of this repository:
 
 ```bash
 rsync -a \
   --exclude '.venv/' --exclude '.pytest_cache/' --exclude '.ruff_cache/' \
   --exclude 'htmlcov/' --exclude 'output/' --exclude 'rendered/' --exclude '*.egg-info/' \
-  projects/templates/template_autoscientists/ projects/working/my_autoscientists/
+  ./ ../my_autoscientists/
 ```
 
 ## Required Post-Fork Edits
@@ -72,8 +63,8 @@ installation projection. From the prepared copied project root:
 
 The deterministic research core is project-local. The exemplar declares the
 `research-project-template` runtime dependency pinned in `pyproject.toml` for the shared bounded live
-coordination and custody support. The checkout-only uv resolver points to the
-platform root. Standalone acceptance builds the current platform and exemplar
+coordination and custody support. The SDK resolves from the reviewed public release wheel
+pinned in `pyproject.toml`. Standalone acceptance builds the current platform and exemplar
 wheels, installs them into a selected fresh environment, and executes outside
 both source trees; it preserves their lock and source identities separately.
 

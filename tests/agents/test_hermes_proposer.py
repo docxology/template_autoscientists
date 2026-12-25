@@ -42,16 +42,16 @@ def test_hermes_parse_valid_reply() -> None:
     assert proposal.proposer == "hermes0"
 
 
-def test_hermes_parse_defaults_blank_rationale() -> None:
+def test_hermes_parse_rejects_blank_rationale() -> None:
     proposer = HermesProposer()
-    proposal = proposer._parse('{"axis": 0, "step": 0.5}', axes=[0], proposer_id="h")
-    assert proposal.rationale == "hermes proposal"
+    with pytest.raises(ValueError, match="rationale"):
+        proposer._parse('{"axis": 0, "step": 0.5, "rationale": "   "}', axes=[0], proposer_id="h")
 
 
 def test_hermes_parse_rejects_out_of_scope_axis() -> None:
     proposer = HermesProposer()
-    with pytest.raises(ValueError, match="outside assigned"):
-        proposer._parse('{"axis": 9, "step": 0.5}', axes=[0, 1], proposer_id="h")
+    with pytest.raises(ValueError, match="inside assigned axes"):
+        proposer._parse('{"axis": 9, "step": 0.5, "rationale": "x"}', axes=[0, 1], proposer_id="h")
 
 
 def test_hermes_prompt_includes_state_and_axes() -> None:
@@ -84,8 +84,52 @@ def test_hermes_parse_rejects_out_of_scope_axis_negative_control() -> None:
     """Negative control: a reply with an axis outside the assigned set must be rejected."""
     proposer = HermesProposer()
     # axes=[0, 1] but the model replied with axis=5.
-    with pytest.raises(ValueError, match="outside assigned"):
-        proposer._parse('{"axis": 5, "step": 1.0}', axes=[0, 1], proposer_id="h")
+    with pytest.raises(ValueError, match="inside assigned axes"):
+        proposer._parse('{"axis": 5, "step": 1.0, "rationale": "x"}', axes=[0, 1], proposer_id="h")
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        '{"axis": 0, "step": 0, "rationale": "x"}',
+        '{"axis": 0, "step": 1.5, "rationale": "x"}',
+        '{"axis": 0, "step": -1.5, "rationale": "x"}',
+        '{"axis": 0, "step": NaN, "rationale": "x"}',
+        '{"axis": 0.5, "step": 0.5, "rationale": "x"}',
+        '{"axis": "0", "step": 0.5, "rationale": "x"}',
+    ],
+)
+def test_hermes_parse_rejects_invalid_step_and_axis_negative_controls(raw: str) -> None:
+    proposer = HermesProposer()
+    with pytest.raises(ValueError):
+        proposer._parse(raw, axes=[0], proposer_id="h")
+
+
+def test_hermes_parse_rejects_retired_direction() -> None:
+    proposer = HermesProposer()
+    with pytest.raises(ValueError, match="retired"):
+        proposer._parse(
+            '{"axis": 0, "step": -0.5, "rationale": "x"}',
+            axes=[0],
+            proposer_id="h",
+            avoid=frozenset({(0, "decrease")}),
+        )
+
+
+def test_hermes_propose_surfaces_retired_direction_error() -> None:
+    class _FixedReplyClient:
+        def query(self, prompt: str, *, model: str, options: object) -> str:
+            return '{"axis": 0, "step": -0.5, "rationale": "go down"}'
+
+    proposer = HermesProposer()
+    proposer._client = _FixedReplyClient()  # type: ignore[assignment]
+    with pytest.raises(ValueError, match="retired"):
+        proposer.propose(
+            _state((1.0,)),
+            axes=[0],
+            proposer_id="h",
+            avoid=frozenset({(0, "decrease")}),
+        )
 
 
 def test_hermes_parse_negative_step_is_accepted() -> None:
