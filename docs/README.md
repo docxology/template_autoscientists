@@ -27,6 +27,9 @@ mechanisms from Gao, Fang & Zitnik (arXiv:2605.28655).
 - [manuscript/README.md](manuscript/README.md) — manuscript sources.
 - [api/README.md](api/README.md) — API reference overview.
 - [api/index.md](api/index.md) — package API index.
+- [api/analysis/transcript.md](api/analysis/transcript.md) — local JSON transcript envelope validation and playback.
+- [api/coordination/mechanisms.md](api/coordination/mechanisms.md) — champion/experiment log, dead-end registry, ranking, confirmation, and reorganisation.
+- [api/coordination/config.md](api/coordination/config.md) — configurable `SearchConfig` and `SyntheticObjective` surfaces.
 - [releases/v2.0.0.md](releases/v2.0.0.md) — release notes.
 
 **Contract.** Start with the project [`../AGENTS.md`](../AGENTS.md) and

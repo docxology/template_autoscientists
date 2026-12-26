@@ -1,12 +1,20 @@
 # Changelog
 
-All notable changes to `template_autoscientists` are documented here. The
-format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-12-26
+- Prepare the next standalone sync and release evidence.
+
+## [2.0.0] - 2026-12-25
+
+- Synchronize `pyproject.toml`, `CITATION.cff`, `.zenodo.json`, and `codemeta.json` on the 2.0.0 release identity.
+- Document the public API surfaces (`docs/api/README.md` and
+  `docs/api/analysis/`, `docs/api/coordination/`) and release history for the
+  standalone AutoScientists exemplar.
 
 ### Added
 
@@ -14,7 +22,8 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
   getting started, testing, manuscript rendering, and releases,
   `docs/verification.md`, `docs/repository-standard.md`, real
   `docs/api/index.md`, and `docs/releases/v2.0.0.md`.
-- `CHANGELOG.md`, `CONTRIBUTING.md`, `compliance_profile.yaml`, and `run.sh`.
+- `CONTRIBUTING.md`, `compliance_profile.yaml`, and `run.sh`; `CHANGELOG.md`
+  recorded in Keep a Changelog form.
 - `scripts/render_manuscript.py` (deterministic offline validate/render/check)
   and `scripts/check_versioning.py`.
 - `__version__ = "2.0.0"` in `src/template_autoscientists/__init__.py`.
@@ -30,3 +39,7 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 - CI (`.github/workflows/ci.yml`) pins actions by commit SHA and adds version
   consistency plus manuscript validate/render/check steps alongside the
   coverage-gated pytest suite.
+
+## [1.0.2] - 2026-07-10
+
+- Last published Zenodo release before the standalone 2.0.0 metadata sync.
