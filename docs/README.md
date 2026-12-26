@@ -15,3 +15,6 @@ the manuscript):
 **Contract.** Start with the project [`../AGENTS.md`](../AGENTS.md) and [`../README.md`](../README.md).
 
 See the project [`../AGENTS.md`](../AGENTS.md).
+
+
+- [API reference](api/README.md)
