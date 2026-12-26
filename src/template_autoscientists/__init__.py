@@ -14,6 +14,8 @@ matched budgets and retains source, provider, and outcome receipts.
 
 from __future__ import annotations
 
+__version__ = "2.0.0"
+
 from .agents import DeterministicProposer, Proposer
 from .analysis.confirmation import Confirmation, confirm_improvement
 from .search.dead_ends import DeadEnd, DeadEndRegistry

@@ -163,6 +163,17 @@ acceptance.
 
 See [AGENTS.md](AGENTS.md) for module-level technical documentation and the
 manuscript under [`docs/manuscript/`](docs/manuscript/) for the full write-up.
+The documentation front door is [docs/README.md](docs/README.md), with
+reproducible verification commands in
+[docs/verification.md](docs/verification.md) and release notes under
+[docs/releases/](docs/releases/).
+
+## License and citation
+
+Released under the [MIT License](LICENSE). See [CITATION.cff](CITATION.cff)
+for software citation metadata (concept DOI
+[10.5281/zenodo.20533669](https://doi.org/10.5281/zenodo.20533669)) and
+[CHANGELOG.md](CHANGELOG.md) for versioned release history at `2.0.0`.
 
 ## Template integrity
 
