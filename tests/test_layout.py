@@ -4,9 +4,27 @@ from __future__ import annotations
 
 import re
 
-from tests.conftest import PROJECT_ROOT
+import yaml
+
+from tests.conftest import MANUSCRIPT_DIR, PROJECT_ROOT
 
 _LEGACY_IMPORT = re.compile(r"(?m)^\s*(?:from|import)\s+src(?:\.|\s)")
+
+
+def test_release_dates_follow_publication_status() -> None:
+    config = yaml.safe_load((MANUSCRIPT_DIR / "config.yaml").read_text(encoding="utf-8"))
+    publication = config["publication"]
+    version = publication["intended_version"]
+    citation = yaml.safe_load((PROJECT_ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert citation["version"] == version
+
+    if publication["release_status"] == "unreleased":
+        assert "date-released" not in citation
+        changelog = (PROJECT_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        headings = [line for line in changelog.splitlines() if line.startswith(f"## [{version}]")]
+        assert headings == [f"## [{version}] - Unreleased"]
+        notes = PROJECT_ROOT / "docs" / "releases" / f"v{version}.md"
+        assert notes.read_text(encoding="utf-8").splitlines()[0] == f"# v{version} — Unreleased"
 
 
 def test_no_flat_src_duplicate_modules() -> None:
