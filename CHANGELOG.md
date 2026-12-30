@@ -8,10 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - Prepare the next standalone sync and release evidence.
+- Mark the 2.0.0 notes as a draft and omit the citation date until publication.
 
-## [2.0.0] - 2026-12-25
+## [2.0.0] - Unreleased
 
-- Synchronize `pyproject.toml`, `CITATION.cff`, `.zenodo.json`, and `codemeta.json` on the 2.0.0 release identity.
+- Synchronize `pyproject.toml`, `CITATION.cff`, `.zenodo.json`, and `codemeta.json` on the intended 2.0.0 version.
 - Document the public API surfaces (`docs/api/README.md` and
   `docs/api/analysis/`, `docs/api/coordination/`) and release history for the
   standalone AutoScientists exemplar.

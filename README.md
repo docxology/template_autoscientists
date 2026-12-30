@@ -173,7 +173,7 @@ reproducible verification commands in
 Released under the [MIT License](LICENSE). See [CITATION.cff](CITATION.cff)
 for software citation metadata (concept DOI
 [10.5281/zenodo.20533669](https://doi.org/10.5281/zenodo.20533669)) and
-[CHANGELOG.md](CHANGELOG.md) for versioned release history at `2.0.0`.
+[CHANGELOG.md](CHANGELOG.md) for release history and the planned `2.0.0` changes.
 
 ## Template integrity
 

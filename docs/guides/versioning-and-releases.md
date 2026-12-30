@@ -6,10 +6,12 @@ in:
 1. `pyproject.toml` → `[project].version` (`2.0.0`)
 2. `src/template_autoscientists/__init__.py` → `__version__` (`2.0.0`)
 3. `CITATION.cff` → `version` (`2.0.0`)
-4. newest released `CHANGELOG.md` heading (`## [2.0.0]`)
+4. newest versioned `CHANGELOG.md` heading (`## [2.0.0] - Unreleased`)
 
-`scripts/check_versioning.py` verifies these locations. It also keeps an
-`Unreleased` section in `CHANGELOG.md`.
+`scripts/check_versioning.py` compares these versions. Keep the general
+`Unreleased` section above the versioned entries. While the intended version
+is unreleased, label its changelog entry and release notes `Unreleased` and
+omit `date-released` from `CITATION.cff`. Add the actual date after publication.
 
 Release metadata facts: the last published release was `1.0.2` (concept DOI
 `10.5281/zenodo.20533669`; version DOI `10.5281/zenodo.20931927` recorded in
